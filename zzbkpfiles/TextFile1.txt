@@ -1,0 +1,37 @@
+﻿CREATE TABLE StyleTransferAudit
+(
+    AuditId            BIGINT IDENTITY PRIMARY KEY,
+
+    TransferType       VARCHAR(20),   -- Styles / Orders / Invoice
+    FilterType         VARCHAR(20),   -- All / Tagged / Untagged
+
+    StartTime          DATETIME,
+    EndTime            DATETIME,
+
+    Status             VARCHAR(20),   -- Started / Success / Failed
+    ErrorMessage       VARCHAR(MAX),  -- NULL if success
+
+    TotalStylesFound   INT,
+    TotalStylesInserted INT,
+
+    MachineName        VARCHAR(100),
+    UserName           VARCHAR(100)
+);
+
+//////
+
+CREATE TABLE StyleTransferAuditDetails
+(
+    AuditDetailId  BIGINT IDENTITY PRIMARY KEY,
+    AuditId        BIGINT,
+
+    StyleCode      VARCHAR(50),
+    Brand          VARCHAR(50),
+    Season         VARCHAR(50),
+
+    TransferStatus VARCHAR(20), -- Inserted / Skipped / Failed
+    Remarks        VARCHAR(255),
+
+    FOREIGN KEY (AuditId)
+        REFERENCES StyleTransferAudit(AuditId)
+);

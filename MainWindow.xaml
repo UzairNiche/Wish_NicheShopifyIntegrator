@@ -1,0 +1,29 @@
+﻿<Window
+    x:Class="NicheTranferUtility.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:views="clr-namespace:NicheTranferUtility.Views"
+    mc:Ignorable="d"
+    Title="ERP Data Transfer"
+    Height="700"
+    Width="1000"
+    Background="{DynamicResource MaterialDesignPaper}"
+    TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+    TextElement.FontWeight="Regular"
+    TextElement.FontSize="14"
+    FontFamily="pack://application:,,,/MaterialDesignThemes.Wpf;component/Resources/Roboto/#Roboto">
+
+    <DockPanel>
+        <TabControl>
+            <TabItem Header="Transfer">
+                <views:TransferView />
+            </TabItem>
+            <TabItem Header="Report">
+                <views:ReportView />
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
